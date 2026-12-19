@@ -1,0 +1,588 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EQUAL PATHS | Gender Equality Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="/">EQUAL PATHS</a>
+  <nav><a href="/">Student Website</a></nav>
+</header>
+
+<main class="admin-wrap">
+
+<section id="loginPanel" class="form-card login-card">
+  <p class="eyebrow">SDG 5 • GENDER EQUALITY</p>
+  <h2>Management Login</h2>
+  <label>Admin Password
+    <input id="adminPassword" type="password" placeholder="Enter admin password">
+  </label>
+  <button class="main-button" id="loginButton">Login</button>
+  <p id="loginMessage" class="message"></p>
+</section>
+
+<div id="dashboard" hidden>
+
+<div class="admin-heading">
+  <div>
+    <p class="eyebrow">EQUAL PATHS • SDG 5</p>
+    <h1>Gender Equality Dashboard</h1>
+    <p>Monitoring equal participation and opportunities in sports.</p>
+  </div>
+  <button class="secondary-button" id="logoutButton">Logout</button>
+</div>
+
+<section class="stats-grid">
+  <div class="stat-card"><span>Total Students</span><strong id="totalStudents">0</strong></div>
+  <div class="stat-card"><span>Pending</span><strong id="pendingStudents">0</strong></div>
+  <div class="stat-card"><span>Selected</span><strong id="selectedStudents">0</strong></div>
+  <div class="stat-card"><span>Sports Events</span><strong id="totalEvents">0</strong></div>
+  <div class="stat-card"><span>Allocated Opportunities</span><strong id="totalAllocations">0</strong></div>
+</section>
+
+<!-- GENDER EQUALITY ANALYTICS -->
+<section class="admin-section" id="genderAnalytics">
+  <p class="eyebrow">SDG 5 • EQUALITY MONITORING</p>
+  <h2>Gender Equality Analytics</h2>
+  <p class="small-note">
+    Monitor participation and access to sports opportunities across genders.
+    Reports use actual student registrations.
+  </p>
+
+  <div class="stats-grid gender-stats">
+    <div class="stat-card">
+      <span>Girl Registrations</span>
+      <strong id="girlCount">0</strong>
+    </div>
+    <div class="stat-card">
+      <span>Boy Registrations</span>
+      <strong id="boyCount">0</strong>
+    </div>
+    <div class="stat-card">
+      <span>Prefer Not to Say</span>
+      <strong id="otherCount">0</strong>
+    </div>
+    <div class="stat-card">
+      <span>Total Registrations</span>
+      <strong id="genderTotal">0</strong>
+    </div>
+  </div>
+
+  <div class="form-card inner-card">
+    <h3>Girl and Boy Participation Comparison</h3>
+    <div class="gender-chart">
+      <div class="gender-bar-item">
+        <div class="gender-bar-heading">
+          <strong>Girls</strong>
+          <strong id="girlPercent">0%</strong>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill girl-fill" id="girlBar" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="gender-bar-item">
+        <div class="gender-bar-heading">
+          <strong>Boys</strong>
+          <strong id="boyPercent">0%</strong>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill boy-fill" id="boyBar" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+    <p class="small-note">
+      Percentages are calculated from all registrations, including
+      students who prefer not to disclose their gender.
+    </p>
+  </div>
+
+  <div class="form-card inner-card">
+    <h3>Sport-wise Gender Participation</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Sport</th>
+            <th>Girls</th>
+            <th>Boys</th>
+            <th>Not Disclosed</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody id="genderSportTable">
+          <tr><td colspan="5">Loading gender report...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="form-card inner-card">
+    <h3>Gender-wise Application Status</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Gender</th>
+            <th>Pending</th>
+            <th>Selected</th>
+            <th>Not Selected</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody id="genderStatusTable">
+          <tr><td colspan="5">Loading application report...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- STUDENT MANAGEMENT -->
+<section class="admin-section">
+  <h2>Student Skill Assessment</h2>
+  <div class="filter-row">
+    <input id="studentSearch" placeholder="Search by student, institution or sport">
+    <select id="statusFilter">
+      <option value="">All Statuses</option>
+      <option>Pending</option>
+      <option>Selected</option>
+      <option>Not Selected</option>
+    </select>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Student</th>
+          <th>Institution</th>
+          <th>Sport</th>
+          <th>Gender</th>
+          <th>Experience</th>
+          <th>Skill Score</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="studentsTable">
+        <tr><td colspan="8">Loading student records...</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small-note">
+    Skill scores and selection decisions should follow transparent,
+    sport-related criteria and must not be based on gender.
+  </p>
+</section>
+
+<!-- CREATE EVENT -->
+<section class="admin-section">
+  <h2>Create Sports Opportunity</h2>
+  <form id="eventForm" class="form-card inner-card">
+    <div class="form-grid">
+      <label>Event Name *
+        <input id="eventTitle" required placeholder="Example: College Cricket Tournament">
+      </label>
+      <label>Sport *
+        <select id="eventSport" required></select>
+      </label>
+      <label>Venue *
+        <input id="eventVenue" required placeholder="Event venue">
+      </label>
+      <label>Event Date *
+        <input id="eventDate" type="date" required>
+      </label>
+    </div>
+    <label>Description
+      <textarea id="eventDescription" rows="3" placeholder="Enter event information"></textarea>
+    </label>
+    <button class="main-button" type="submit">Create Opportunity</button>
+    <p id="eventMessage" class="message"></p>
+  </form>
+</section>
+
+<!-- ALLOCATION -->
+<section class="admin-section">
+  <h2>Assign Opportunity to Student</h2>
+  <div class="form-card inner-card">
+    <label>Select Student
+      <select id="allocationStudent"></select>
+    </label>
+    <label>Select Sports Opportunity
+      <select id="allocationEvent"></select>
+    </label>
+    <button class="main-button" id="allocateButton">Assign Opportunity</button>
+    <p id="allocationMessage" class="message"></p>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="admin-section">
+  <h2>Available Sports Opportunities</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Event</th><th>Sport</th><th>Venue</th><th>Date</th><th>Description</th></tr>
+      </thead>
+      <tbody id="eventsTable">
+        <tr><td colspan="5">No events available.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section class="admin-section">
+  <h2>Opportunity History</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Student</th><th>Institution</th><th>Event</th><th>Sport</th><th>Venue</th><th>Date</th></tr>
+      </thead>
+      <tbody id="historyTable">
+        <tr><td colspan="6">No allocation history.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- GENERAL PARTICIPATION -->
+<section class="admin-section">
+  <h2>Overall Sports Participation Report</h2>
+  <p class="small-note">Total student registrations in each sport.</p>
+  <div id="sportReport" class="report-list"></div>
+</section>
+
+</div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let students = [];
+let sports = [];
+let events = [];
+
+function safe(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+  })[c]);
+}
+
+async function api(url, options = {}) {
+  const response = await fetch(url, {
+    ...options,
+    headers: {
+      "Content-Type":"application/json",
+      ...(options.headers || {})
+    }
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error || "Something went wrong");
+  }
+
+  return data;
+}
+
+$("loginButton").onclick = async () => {
+  $("loginMessage").textContent = "";
+
+  try {
+    await api("/api/admin/login", {
+      method:"POST",
+      body:JSON.stringify({
+        password:$("adminPassword").value
+      })
+    });
+
+    $("loginPanel").hidden = true;
+    $("dashboard").hidden = false;
+
+    await loadDashboard();
+
+  } catch(e) {
+    $("loginMessage").textContent = e.message;
+  }
+};
+
+$("adminPassword").addEventListener("keydown", e => {
+  if (e.key === "Enter") $("loginButton").click();
+});
+
+$("logoutButton").onclick = async () => {
+  await api("/api/admin/logout", {method:"POST"});
+  $("dashboard").hidden = true;
+  $("loginPanel").hidden = false;
+  $("adminPassword").value = "";
+};
+
+async function loadDashboard() {
+  try {
+    const [
+      stats,
+      studentRows,
+      sportRows,
+      eventRows,
+      historyRows,
+      genderData
+    ] = await Promise.all([
+      api("/api/admin/stats"),
+      api("/api/admin/students"),
+      api("/api/sports"),
+      api("/api/admin/opportunities"),
+      api("/api/admin/history"),
+      api("/api/admin/gender-report")
+    ]);
+
+    students = studentRows;
+    sports = sportRows;
+    events = eventRows;
+
+    $("totalStudents").textContent = stats.total_students;
+    $("pendingStudents").textContent = stats.pending;
+    $("selectedStudents").textContent = stats.selected;
+    $("totalEvents").textContent = stats.events;
+    $("totalAllocations").textContent = stats.allocations;
+
+    renderStudents();
+    renderSports();
+    renderEvents();
+    renderHistory(historyRows);
+    renderReport(stats.sports);
+    renderGenderReport(genderData);
+
+  } catch(e) {
+    alert(e.message);
+  }
+}
+
+function renderStudents() {
+  const term = $("studentSearch").value.toLowerCase();
+  const filter = $("statusFilter").value;
+
+  const list = students.filter(s =>
+    (!filter || s.status === filter) &&
+    [s.student_name, s.institution, s.sport, s.gender]
+      .join(" ").toLowerCase().includes(term)
+  );
+
+  $("studentsTable").innerHTML = list.length ? list.map(s => `
+    <tr>
+      <td>${safe(s.student_name)}</td>
+      <td>${safe(s.institution)}</td>
+      <td>${safe(s.sport)}</td>
+      <td>${safe(s.gender || "Prefer not to say")}</td>
+      <td>${safe(s.experience)}</td>
+      <td>
+        <input class="score-input" id="score-${s.id}"
+        type="number" min="0" max="100"
+        value="${Number(s.score)||0}">
+      </td>
+      <td>
+        <select id="status-${s.id}">
+          <option ${s.status==="Pending"?"selected":""}>Pending</option>
+          <option ${s.status==="Selected"?"selected":""}>Selected</option>
+          <option ${s.status==="Not Selected"?"selected":""}>Not Selected</option>
+        </select>
+      </td>
+      <td>
+        <button class="small-button" onclick="saveStudent(${s.id})">Save</button>
+      </td>
+    </tr>
+  `).join("") :
+  '<tr><td colspan="8">No matching students found.</td></tr>';
+
+  $("allocationStudent").innerHTML = students.length
+    ? students.map(s =>
+      `<option value="${s.id}">${safe(s.student_name)} — ${safe(s.sport)}</option>`
+      ).join("")
+    : '<option value="">No students registered</option>';
+}
+
+async function saveStudent(id) {
+  try {
+    await api("/api/admin/update", {
+      method:"POST",
+      body:JSON.stringify({
+        student_id:id,
+        score:$("score-"+id).value,
+        status:$("status-"+id).value
+      })
+    });
+
+    alert("Student record updated.");
+    await loadDashboard();
+
+  } catch(e) {
+    alert(e.message);
+  }
+}
+
+$("studentSearch").addEventListener("input", renderStudents);
+$("statusFilter").addEventListener("change", renderStudents);
+
+function renderGenderReport(data) {
+  const totals = data.totals || {};
+
+  const girls = Number(totals.girls || 0);
+  const boys = Number(totals.boys || 0);
+  const undisclosed = Number(totals.undisclosed || 0);
+  const total = Number(totals.total || 0);
+
+  $("girlCount").textContent = girls;
+  $("boyCount").textContent = boys;
+  $("otherCount").textContent = undisclosed;
+  $("genderTotal").textContent = total;
+
+  const girlPercent = total ? girls / total * 100 : 0;
+  const boyPercent = total ? boys / total * 100 : 0;
+
+  $("girlPercent").textContent = girlPercent.toFixed(1) + "%";
+  $("boyPercent").textContent = boyPercent.toFixed(1) + "%";
+
+  $("girlBar").style.width = girlPercent + "%";
+  $("boyBar").style.width = boyPercent + "%";
+
+  const sportRows = data.sports || [];
+
+  $("genderSportTable").innerHTML = sportRows.length
+    ? sportRows.map(r => `
+      <tr>
+        <td>${safe(r.sport)}</td>
+        <td>${Number(r.girls || 0)}</td>
+        <td>${Number(r.boys || 0)}</td>
+        <td>${Number(r.undisclosed || 0)}</td>
+        <td>${Number(r.total || 0)}</td>
+      </tr>
+    `).join("")
+    : '<tr><td colspan="5">No participation records available.</td></tr>';
+
+  const statusRows = data.status || [];
+
+  $("genderStatusTable").innerHTML = statusRows.length
+    ? statusRows.map(r => `
+      <tr>
+        <td>${safe(r.gender || "Prefer not to say")}</td>
+        <td>${Number(r.pending || 0)}</td>
+        <td>${Number(r.selected || 0)}</td>
+        <td>${Number(r.not_selected || 0)}</td>
+        <td>${Number(r.total || 0)}</td>
+      </tr>
+    `).join("")
+    : '<tr><td colspan="5">No application records available.</td></tr>';
+}
+
+function renderSports() {
+  $("eventSport").innerHTML = sports.map(s =>
+    `<option value="${s.id}">${safe(s.name)}</option>`
+  ).join("");
+}
+
+function renderEvents() {
+  $("eventsTable").innerHTML = events.length
+    ? events.map(e => `
+      <tr>
+        <td>${safe(e.title)}</td>
+        <td>${safe(e.sport)}</td>
+        <td>${safe(e.venue)}</td>
+        <td>${safe(e.event_date)}</td>
+        <td>${safe(e.description)}</td>
+      </tr>
+    `).join("")
+    : '<tr><td colspan="5">No events created yet.</td></tr>';
+
+  $("allocationEvent").innerHTML = events.length
+    ? events.map(e =>
+      `<option value="${e.id}">${safe(e.title)} — ${safe(e.sport)}</option>`
+    ).join("")
+    : '<option value="">No events available</option>';
+}
+
+$("eventForm").onsubmit = async e => {
+  e.preventDefault();
+
+  try {
+    await api("/api/admin/opportunities", {
+      method:"POST",
+      body:JSON.stringify({
+        title:$("eventTitle").value,
+        sport_id:$("eventSport").value,
+        venue:$("eventVenue").value,
+        event_date:$("eventDate").value,
+        description:$("eventDescription").value
+      })
+    });
+
+    $("eventForm").reset();
+    $("eventMessage").textContent =
+      "Sports opportunity created successfully.";
+
+    await loadDashboard();
+
+  } catch(err) {
+    $("eventMessage").textContent = err.message;
+  }
+};
+
+$("allocateButton").onclick = async () => {
+  try {
+    await api("/api/admin/allocate", {
+      method:"POST",
+      body:JSON.stringify({
+        student_id:$("allocationStudent").value,
+        opportunity_id:$("allocationEvent").value
+      })
+    });
+
+    $("allocationMessage").textContent =
+      "Opportunity assigned successfully.";
+
+    await loadDashboard();
+
+  } catch(e) {
+    $("allocationMessage").textContent = e.message;
+  }
+};
+
+function renderHistory(rows) {
+  $("historyTable").innerHTML = rows.length
+    ? rows.map(r => `
+      <tr>
+        <td>${safe(r.student_name)}</td>
+        <td>${safe(r.institution)}</td>
+        <td>${safe(r.title)}</td>
+        <td>${safe(r.sport)}</td>
+        <td>${safe(r.venue)}</td>
+        <td>${safe(r.event_date)}</td>
+      </tr>
+    `).join("")
+    : '<tr><td colspan="6">No opportunity allocations yet.</td></tr>';
+}
+
+function renderReport(rows) {
+  const max = Math.max(1, ...rows.map(r => Number(r.total)));
+
+  $("sportReport").innerHTML = rows.map(r => `
+    <div class="report-row">
+      <span>${safe(r.name)}</span>
+      <div class="bar-track">
+        <div class="bar-fill"
+          style="width:${Number(r.total)/max*100}%"></div>
+      </div>
+      <strong>${r.total}</strong>
+    </div>
+  `).join("");
+}
+</script>
+
+</body>
+</html>

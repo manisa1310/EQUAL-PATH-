@@ -1,0 +1,862 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* ======================================
+   EQUAL PATHS - PROFESSIONAL WEBSITE
+====================================== */
+
+:root {
+    --green: #286344;
+    --dark: #19452F;
+    --lime: #83AD59;
+    --light: #EDF5E9;
+    --cream: #F8FAF5;
+    --white: #FFFFFF;
+    --text: #344A3B;
+    --muted: #758579;
+    --border: #DDE9D8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', Arial, sans-serif !important;
+    background: var(--cream) !important;
+    color: var(--text) !important;
+    font-size: 16px !important;
+    line-height: 1.7;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ======================================
+   NAVIGATION
+====================================== */
+
+.topbar {
+    min-height: 82px;
+    padding: 15px 7% !important;
+    background: white !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 20px #19452F10;
+}
+
+.logo {
+    color: var(--green) !important;
+    font-size: 25px !important;
+    font-weight: 800 !important;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.topbar nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.topbar nav a {
+    text-decoration: none;
+    color: var(--green) !important;
+    font-size: 14px !important;
+    font-weight: 600;
+    padding: 10px 13px;
+    border-radius: 9px;
+    transition: .25s;
+}
+
+.topbar nav a:hover {
+    background: var(--light);
+    color: var(--lime) !important;
+}
+
+/* ======================================
+   HOME HERO
+====================================== */
+
+.hero {
+    background:
+        radial-gradient(circle at 15% 20%, #FFFFFF90, transparent 35%),
+        linear-gradient(125deg, #D7EBCF, #F6F8E9, #E0EFD8) !important;
+    padding: 110px 8% !important;
+    text-align: center;
+    border-radius: 0 0 55px 55px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero .eyebrow {
+    color: #638C4B !important;
+    font-weight: 700;
+    letter-spacing: 3px;
+    font-size: 13px !important;
+}
+
+.hero h1 {
+    color: var(--dark) !important;
+    font-size: clamp(42px, 6vw, 68px) !important;
+    font-weight: 800 !important;
+    line-height: 1.18;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #75A64E !important;
+}
+
+.hero p:not(.eyebrow) {
+    color: #526B59 !important;
+    font-size: 18px !important;
+    max-width: 750px;
+    margin: 15px auto 30px;
+}
+
+/* ======================================
+   BUTTONS
+====================================== */
+
+.main-button {
+    display: inline-block;
+    background: linear-gradient(135deg, #39764D, #75A94F) !important;
+    color: white !important;
+    padding: 14px 27px !important;
+    border-radius: 11px !important;
+    border: none !important;
+    font-family: inherit !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 5px 15px #28634425;
+    transition: .25s;
+}
+
+.main-button:hover {
+    background: var(--dark) !important;
+    transform: translateY(-3px);
+    box-shadow: 0 9px 20px #28634430;
+}
+
+.secondary-button {
+    background: #E8F1E3 !important;
+    color: var(--green) !important;
+    padding: 12px 23px !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 10px !important;
+    font-weight: 700 !important;
+    cursor: pointer;
+}
+
+.secondary-button:hover {
+    background: var(--green) !important;
+    color: white !important;
+}
+
+/* ======================================
+   GENERAL SECTIONS
+====================================== */
+
+.content-section {
+    padding: 75px 8% !important;
+    background: transparent !important;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 760px;
+    margin: 0 auto 35px;
+}
+
+.eyebrow {
+    color: #79A352 !important;
+    font-size: 13px !important;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.section-heading h2 {
+    color: var(--dark) !important;
+    font-size: 36px !important;
+    font-weight: 800 !important;
+    margin: 8px 0;
+}
+
+.section-heading p:not(.eyebrow) {
+    color: var(--muted) !important;
+    font-size: 16px !important;
+}
+
+/* ======================================
+   SPORTS AND EVENT CARDS
+====================================== */
+
+.sports-grid,
+.events-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 23px !important;
+    margin-top: 30px;
+}
+
+.sport-card,
+.event-card {
+    background: white !important;
+    color: var(--text) !important;
+    padding: 27px !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 19px !important;
+    box-shadow: 0 6px 22px #19452F0C !important;
+    transition: .3s ease;
+}
+
+.sport-card:hover,
+.event-card:hover {
+    transform: translateY(-7px);
+    border-color: #A7C98C !important;
+    box-shadow: 0 14px 28px #19452F18 !important;
+}
+
+.sport-card h3,
+.event-card h3 {
+    color: var(--green) !important;
+    font-size: 21px !important;
+}
+
+.sport-card p,
+.event-card p {
+    color: var(--muted) !important;
+    font-size: 15px !important;
+}
+
+/* ======================================
+   REGISTRATION FORM
+====================================== */
+
+.form-card {
+    width: 100%;
+    max-width: 850px;
+    margin: 25px auto !important;
+    padding: 38px !important;
+    background: white !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 22px !important;
+    box-shadow: 0 9px 30px #19452F10 !important;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 22px;
+}
+
+label {
+    display: block;
+    color: var(--green) !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    text-align: left;
+}
+
+input,
+select,
+textarea {
+    width: 100% !important;
+    min-height: 49px;
+    padding: 13px 15px !important;
+    margin: 8px 0 18px !important;
+    border: 1px solid #D4E2CE !important;
+    border-radius: 10px !important;
+    background: #FAFCF8 !important;
+    color: var(--text) !important;
+    font-family: inherit !important;
+    font-size: 14px !important;
+    transition: .2s;
+}
+
+textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none !important;
+    border-color: var(--lime) !important;
+    box-shadow: 0 0 0 4px #83AD5925 !important;
+}
+
+/* Registration and status messages */
+
+#registrationResult,
+#statusResult,
+.message {
+    color: var(--green) !important;
+    font-weight: 600;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+/* ======================================
+   APPLICATION STATUS CARD
+====================================== */
+
+.status-card {
+    max-width: 570px;
+    padding: 35px !important;
+}
+
+/* ======================================
+   CLOSING SECTION AND FOOTER
+====================================== */
+
+.closing {
+    background: linear-gradient(120deg, #DCECD4, #F3F7E9) !important;
+    text-align: center;
+    padding: 65px 20px !important;
+    border-radius: 35px;
+    margin: 25px 7%;
+}
+
+.closing h2 {
+    color: var(--dark) !important;
+    font-size: 30px !important;
+}
+
+.closing p {
+    color: #647968 !important;
+    font-size: 16px !important;
+}
+
+footer {
+    background: var(--dark) !important;
+    color: white !important;
+    text-align: center;
+    padding: 35px 20px !important;
+    margin-top: 45px;
+}
+
+footer strong {
+    font-size: 24px;
+    letter-spacing: 1px;
+}
+
+footer p {
+    color: #DCEBD9 !important;
+    font-size: 14px !important;
+}
+
+/* ======================================
+   ADMIN PAGE LAYOUT
+====================================== */
+
+.admin-wrap {
+    width: 100%;
+    max-width: 1350px;
+    margin: 0 auto;
+    padding: 40px 5% 70px;
+}
+
+/* Compact professional login */
+
+.login-card {
+    width: 100% !important;
+    max-width: 430px !important;
+    margin: 75px auto !important;
+    padding: 40px !important;
+    background: white !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 22px !important;
+    box-shadow: 0 12px 38px #19452F16 !important;
+    text-align: center;
+}
+
+.login-card .eyebrow {
+    margin-bottom: 5px;
+}
+
+.login-card h2 {
+    color: var(--dark) !important;
+    font-size: 27px !important;
+    margin: 8px 0 25px;
+}
+
+.login-card label {
+    text-align: left;
+    margin-bottom: 8px;
+}
+
+.login-card input {
+    width: 100% !important;
+    display: block;
+    margin: 8px 0 20px !important;
+}
+
+.login-card .main-button {
+    width: 100%;
+    margin-top: 5px;
+}
+
+.login-card .message {
+    margin-top: 15px;
+}
+
+/* ======================================
+   ADMIN DASHBOARD HEADING
+====================================== */
+
+.admin-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: linear-gradient(120deg, #DCECD4, #F8F8EC);
+    border: 1px solid var(--border);
+    padding: 30px 35px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+}
+
+.admin-heading h1 {
+    font-size: 34px !important;
+    color: var(--dark) !important;
+    margin: 5px 0;
+}
+
+.admin-heading p:not(.eyebrow) {
+    color: var(--muted) !important;
+    margin: 5px 0;
+}
+
+/* ======================================
+   DASHBOARD STATISTICS
+====================================== */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 18px;
+    margin: 25px 0 35px;
+}
+
+.stat-card {
+    background: white !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 17px !important;
+    padding: 24px !important;
+    box-shadow: 0 5px 20px #19452F0C !important;
+    border-top: 4px solid #86B56A !important;
+    transition: .25s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px #19452F15 !important;
+}
+
+.stat-card span {
+    display: block;
+    color: var(--muted) !important;
+    font-size: 14px !important;
+    font-weight: 600;
+}
+
+.stat-card strong {
+    display: block;
+    color: var(--green) !important;
+    font-size: 34px !important;
+    font-weight: 800;
+    margin-top: 8px;
+}
+
+/* ======================================
+   ADMIN CONTENT SECTIONS
+====================================== */
+
+.admin-section {
+    background: white !important;
+    padding: 28px !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 19px !important;
+    margin: 25px 0 !important;
+    box-shadow: 0 5px 20px #19452F0B !important;
+}
+
+.admin-section h2 {
+    color: var(--dark) !important;
+    font-size: 24px !important;
+    margin-top: 0;
+    margin-bottom: 22px;
+}
+
+.inner-card {
+    max-width: 100% !important;
+    margin: 15px 0 !important;
+    padding: 25px !important;
+    box-shadow: none !important;
+    background: #FAFCF8 !important;
+}
+
+/* Search and filters */
+
+.filter-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 15px;
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+.filter-row input,
+.filter-row select {
+    margin: 0 !important;
+}
+
+/* ======================================
+   ADMIN TABLES
+====================================== */
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    background: white !important;
+    color: var(--text) !important;
+    font-size: 13px !important;
+}
+
+th {
+    background: #E5F0DF !important;
+    color: var(--dark) !important;
+    padding: 15px 12px !important;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+}
+
+td {
+    padding: 13px 12px !important;
+    border-bottom: 1px solid #E8EFE4 !important;
+    vertical-align: middle;
+}
+
+tbody tr:hover {
+    background: #F5F9F2 !important;
+}
+
+td select,
+td input {
+    min-width: 110px;
+    margin: 3px 0 !important;
+    padding: 9px !important;
+    font-size: 12px !important;
+}
+
+td .score-input {
+    width: 80px !important;
+    min-width: 70px;
+}
+
+.small-button {
+    padding: 9px 15px !important;
+    font-size: 12px !important;
+    white-space: nowrap;
+}
+
+.small-note {
+    color: var(--muted) !important;
+    font-size: 13px !important;
+    margin-top: 15px;
+}
+
+/* ======================================
+   PARTICIPATION REPORT
+====================================== */
+
+.report-list {
+    display: grid;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.report-row {
+    display: grid;
+    grid-template-columns: 150px 1fr 35px;
+    align-items: center;
+    gap: 15px;
+    font-size: 14px;
+    color: var(--green);
+    font-weight: 600;
+}
+
+.bar-track {
+    height: 12px;
+    background: #E8F0E3;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #82AD5B, #B5D68B);
+    border-radius: 20px;
+}
+
+/* ======================================
+   RESPONSIVE DESIGN
+====================================== */
+
+@media (max-width: 850px) {
+    .topbar {
+        flex-direction: column;
+        padding: 15px 4% !important;
+    }
+
+    .topbar nav {
+        justify-content: center;
+    }
+
+    .admin-wrap {
+        padding: 25px 4%;
+    }
+
+    .admin-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero {
+        padding: 65px 20px !important;
+    }
+
+    .hero h1 {
+        font-size: 38px !important;
+    }
+
+    .hero p:not(.eyebrow) {
+        font-size: 15px !important;
+    }
+
+    .content-section {
+        padding: 45px 5% !important;
+    }
+
+    .section-heading h2 {
+        font-size: 29px !important;
+    }
+
+    .form-card {
+        padding: 22px !important;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sports-grid,
+    .events-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px !important;
+    }
+
+    .sport-card,
+    .event-card {
+        padding: 16px !important;
+    }
+
+    .login-card {
+        max-width: 100% !important;
+        padding: 27px !important;
+        margin: 35px auto !important;
+    }
+
+    .admin-section {
+        padding: 18px !important;
+    }
+
+    .filter-row {
+        grid-template-columns: 1fr;
+    }
+
+    .report-row {
+        grid-template-columns: 95px 1fr 25px;
+        gap: 8px;
+        font-size: 12px;
+    }
+
+    .closing {
+        margin: 15px;
+        padding: 40px 15px !important;
+    }
+}
+
+/* SDG 5 Gender Equality Analytics */
+
+.gender-stats {
+  margin-top: 20px;
+}
+
+.gender-chart {
+  display: grid;
+  gap: 25px;
+  margin-top: 22px;
+}
+
+.gender-bar-item {
+  display: grid;
+  gap: 10px;
+}
+
+.gender-bar-heading {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+}
+
+.girl-fill {
+  background: #D66AA0 !important;
+}
+
+.boy-fill {
+  background: #4C8ED9 !important;
+}
+
+.gender-chart .bar-track {
+  height: 17px;
+  border-radius: 20px;
+  background: #E7EDE8;
+  overflow: hidden;
+}
+
+.gender-chart .bar-fill {
+  height: 100%;
+  border-radius: 20px;
+  transition: width 0.5s ease;
+}
+
+.inner-card h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #245B43;
+}
+
+#genderAnalytics {
+  padding: 28px;
+  border: 1px solid #DCE9DD;
+  border-radius: 18px;
+  background: #F7FBF6;
+}
+
+#genderAnalytics .stat-card {
+  background: white;
+  border: 1px solid #DCE9DD;
+}
+
+#genderAnalytics .table-wrap {
+  margin-top: 15px;
+}
+
+#genderAnalytics table {
+  min-width: 570px;
+}
+
+/* SDG 5 - Gender Equality Section */
+
+.sdg5-section {
+  background: #f0f8f1;
+  padding-top: 65px;
+  padding-bottom: 65px;
+}
+
+.sdg5-content {
+  max-width: 1000px;
+  margin: 30px auto 0;
+  padding: 35px;
+  display: flex;
+  align-items: center;
+  gap: 35px;
+  background: #ffffff;
+  border: 1px solid #d8e9dc;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(30, 80, 50, 0.07);
+}
+
+.sdg5-number {
+  min-width: 125px;
+  height: 125px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  background: #e95d32;
+  color: white;
+  font-size: 48px;
+  font-weight: 800;
+}
+
+.sdg5-content h3 {
+  color: #245b43;
+  font-size: 23px;
+  margin-bottom: 12px;
+}
+
+.sdg5-content p,
+.sdg5-content li {
+  color: #53665a;
+  line-height: 1.8;
+}
+
+.sdg5-content ul {
+  padding-left: 22px;
+  margin-top: 12px;
+}
+
+.privacy-note {
+  margin: 15px 0;
+  padding: 12px 15px;
+  background: #f0f8f1;
+  border-left: 4px solid #39845a;
+  color: #45634e;
+  font-size: 14px;
+  border-radius: 5px;
+}
+
+@media (max-width: 650px) {
+  .sdg5-content {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 22px;
+  }
+
+  .sdg5-number {
+    min-width: 85px;
+    height: 85px;
+    font-size: 34px;
+  }
+}

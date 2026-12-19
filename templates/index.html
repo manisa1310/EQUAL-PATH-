@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EQUAL PATHS | Sports Without Stereotypes</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="logo" href="#home">EQUAL PATHS</a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#sports">Sports</a>
+    <a href="#sdg5">SDG 5</a>
+    <a href="#register">Register</a>
+    <a href="#status">Check Status</a>
+    <a href="#events">Events</a>
+    <a href="/admin">Admin</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <p class="eyebrow">EQUAL OPPORTUNITIES • EQUAL PLAY</p>
+  <h1>SPORTS WITHOUT<br><span>STEREOTYPES</span></h1>
+  <p>Talent has no gender. Every student deserves the opportunity to participate, compete and succeed.</p>
+  <a class="main-button" href="#register">Register for Sports</a>
+</section>
+
+<section class="content-section" id="sports">
+  <div class="section-heading">
+    <p class="eyebrow">FIND YOUR GAME</p>
+    <h2>Explore Sports</h2>
+    <p>Choose a sport based on your interest and ability. Every sport is open to all students.</p>
+  </div>
+  <div class="sports-grid" id="sportsGrid">
+    <p>Loading sports...</p>
+  </div>
+</section>
+
+<!-- SDG 5 SECTION -->
+<section class="content-section sdg5-section" id="sdg5">
+  <div class="section-heading">
+    <p class="eyebrow">UNITED NATIONS • SUSTAINABLE DEVELOPMENT GOALS</p>
+    <h2>SDG 5 – Gender Equality</h2>
+    <p>Creating equal opportunities and removing gender-based barriers in sports.</p>
+  </div>
+
+  <div class="sdg5-content">
+    <div class="sdg5-number">05</div>
+    <div>
+      <h3>Equal Rights. Equal Opportunities. Equal Sports.</h3>
+      <p>
+        EQUAL PATHS supports Sustainable Development Goal 5 by encouraging
+        girls and boys to participate in sports without stereotypes.
+        Every student can explore any sport based on their interest,
+        skills and passion.
+      </p>
+      <ul>
+        <li>Equal access to all sports.</li>
+        <li>Fair and transparent selection procedures.</li>
+        <li>Gender-wise participation monitoring.</li>
+        <li>Encouraging confidence and leadership through sports.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="content-section" id="register">
+  <div class="section-heading">
+    <p class="eyebrow">YOUR JOURNEY STARTS HERE</p>
+    <h2>Student Registration</h2>
+    <p>Registration is open to all students, regardless of gender.</p>
+  </div>
+
+  <form id="registrationForm" class="form-card">
+    <div class="form-grid">
+      <label>Student Name *
+        <input name="student_name" required placeholder="Enter your full name">
+      </label>
+
+      <label>School / College *
+        <input name="institution" required placeholder="Enter institution name">
+      </label>
+
+      <label>Class / Year
+        <input name="class_year" placeholder="Example: 1st Year">
+      </label>
+
+      <label>Email Address *
+        <input type="email" name="email" required placeholder="Enter your email">
+      </label>
+
+      <label>Phone Number
+        <input type="tel" name="phone" placeholder="Enter phone number">
+      </label>
+
+      <label>Select Sport *
+        <select name="sport_id" id="sportSelect" required>
+          <option value="">Loading sports...</option>
+        </select>
+      </label>
+
+      <label>Experience Level
+        <select name="experience">
+          <option>Beginner</option>
+          <option>Intermediate</option>
+          <option>Advanced</option>
+        </select>
+      </label>
+
+      <label>Gender (Optional)
+        <select name="gender">
+          <option value="Prefer not to say">Prefer not to say</option>
+          <option value="Girl">Girl</option>
+          <option value="Boy">Boy</option>
+        </select>
+      </label>
+    </div>
+
+    <label>Why are you interested in this sport?
+      <textarea name="motivation" rows="4" placeholder="Tell us about your interest..."></textarea>
+    </label>
+
+    <p class="privacy-note">
+      Gender information is optional and used only for understanding
+      participation and improving equal opportunities.
+    </p>
+
+    <button class="main-button" type="submit">Submit Registration</button>
+    <div id="registrationResult" aria-live="polite"></div>
+  </form>
+</section>
+
+<section class="content-section" id="status">
+  <div class="section-heading">
+    <p class="eyebrow">APPLICATION UPDATE</p>
+    <h2>Check Your Application Status</h2>
+    <p>Use your registration reference and the same email address you used while registering.</p>
+  </div>
+
+  <div class="form-card status-card">
+    <label>Registration Reference
+      <input id="reference" placeholder="Example: EP-1">
+    </label>
+    <label>Registered Email Address
+      <input id="statusEmail" type="email" placeholder="Enter your registration email">
+    </label>
+    <button class="main-button" id="checkStatusButton" type="button">Check Application Status</button>
+    <div id="statusResult" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="content-section" id="events">
+  <div class="section-heading">
+    <p class="eyebrow">WHAT'S HAPPENING</p>
+    <h2>Sports Events & Announcements</h2>
+    <p>Explore the opportunities published by the sports administration.</p>
+  </div>
+  <div class="events-grid" id="eventsGrid">
+    <p>Loading events...</p>
+  </div>
+</section>
+
+<section class="closing">
+  <h2>Play with passion. Succeed with equality.</h2>
+  <p>Your talent matters. Your gender should never limit your opportunity.</p>
+</section>
+
+<footer>
+  <strong>EQUAL PATHS</strong>
+  <p>Sports Without Stereotypes</p>
+  <p>Supporting UN Sustainable Development Goal 5</p>
+  <p>© 2026 EQUAL PATHS. Student Sports Opportunity Platform.</p>
+</footer>
+
+</body>
+</html>
